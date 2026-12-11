@@ -1,9 +1,6 @@
 resource "aws_s3_bucket" "frontend" {
-  bucket = "${local.name_prefix}-frontend-${var.account_id}"
-
-  lifecycle {
-    prevent_destroy = true
-  }
+  bucket        = "${local.name_prefix}-frontend-${var.account_id}"
+  force_destroy = true # teardown: delete bucket with all object versions
 }
 
 resource "aws_s3_bucket_public_access_block" "frontend" {

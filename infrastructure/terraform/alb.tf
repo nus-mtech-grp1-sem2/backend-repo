@@ -9,8 +9,8 @@ resource "aws_lb" "main" {
   subnets            = aws_subnet.public[*].id
 
   # Course MVP: no deletion protection so `terraform destroy` at the end of
-  # the project isn't blocked. Everything stateful (EFS, S3, Secrets, ECR)
-  # still has prevent_destroy set separately.
+  # the project isn't blocked. The stateful resources (EFS, S3, Secrets, ECR)
+  # had prevent_destroy until the end-of-project teardown removed it.
   enable_deletion_protection = false
 
   drop_invalid_header_fields = true
