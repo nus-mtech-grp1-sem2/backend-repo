@@ -11,10 +11,6 @@ resource "aws_efs_file_system" "mysql" {
   }
 
   tags = { Name = "${local.name_prefix}-mysql-data" }
-
-  lifecycle {
-    prevent_destroy = true
-  }
 }
 
 resource "aws_efs_mount_target" "mysql" {

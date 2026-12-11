@@ -13,7 +13,8 @@
 # SSE-KMS breaks log delivery for both -- so this bucket intentionally stays
 # off the CMK pattern used elsewhere in this stack.
 resource "aws_s3_bucket" "access_logs" {
-  bucket = "${local.name_prefix}-access-logs-${var.account_id}"
+  bucket        = "${local.name_prefix}-access-logs-${var.account_id}"
+  force_destroy = true # teardown: delete bucket with all object versions
 }
 
 resource "aws_s3_bucket_versioning" "access_logs" {

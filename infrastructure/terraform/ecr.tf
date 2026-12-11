@@ -2,20 +2,16 @@
 # SERVICE env var at container start (see infrastructure/Dockerfile).
 # Mutable tags: the deploy workflow pushes :latest and task definitions point at
 # it (every image is also tagged with its commit SHA). AES256 rather than KMS:
-# changing encryption forces the repository to be replaced, which
-# prevent_destroy blocks, and a customer-managed key adds cost for no gain here.
+# a customer-managed key adds cost for no gain here.
 #tfsec:ignore:aws-ecr-enforce-immutable-repository
 #tfsec:ignore:aws-ecr-repository-customer-key
 resource "aws_ecr_repository" "backend" {
   name                 = "${local.name_prefix}-backend"
   image_tag_mutability = "MUTABLE"
+  force_delete         = true # teardown: delete repo even with images
 
   image_scanning_configuration {
     scan_on_push = true
-  }
-
-  lifecycle {
-    prevent_destroy = true
   }
 }
 
@@ -25,13 +21,10 @@ resource "aws_ecr_repository" "backend" {
 resource "aws_ecr_repository" "kong" {
   name                 = "${local.name_prefix}-kong"
   image_tag_mutability = "MUTABLE"
+  force_delete         = true # teardown: delete repo even with images
 
   image_scanning_configuration {
     scan_on_push = true
-  }
-
-  lifecycle {
-    prevent_destroy = true
   }
 }
 

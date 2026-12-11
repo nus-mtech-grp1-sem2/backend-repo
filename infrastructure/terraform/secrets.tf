@@ -23,11 +23,8 @@ resource "random_password" "scanner_session_secret" {
 # starting. Revisit with a reviewed key policy if the project outlives the course.
 #tfsec:ignore:aws-ssm-secret-use-customer-key
 resource "aws_secretsmanager_secret" "mysql" {
-  name = "${local.name_prefix}/mysql"
-
-  lifecycle {
-    prevent_destroy = true
-  }
+  name                    = "${local.name_prefix}/mysql"
+  recovery_window_in_days = 0 # teardown: delete immediately, no pending-deletion window
 }
 
 resource "aws_secretsmanager_secret_version" "mysql" {
